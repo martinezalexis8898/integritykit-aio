@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Banking Hide AIO (Single)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-default-lang="vi">
+  <header class="topbar">
+    <div>
+      <h1 data-i18n="title">VN Banking Hide AIO</h1>
+      <p class="subtitle" data-i18n="subtitle">v1.7.0 Single • Tất cả trong 1 thẻ module</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button id="btn-lang" class="icon-btn" style="width:auto;padding:0 10px;font-size:12px;font-weight:700" title="Language">EN</button>
+      <button id="btn-refresh" class="icon-btn" title="Refresh">↻</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="dashboard" data-i18n="tab_dashboard">Điều khiển</button>
+    <button class="tab" data-tab="apps" data-i18n="tab_apps">Quản lý App</button>
+    <button class="tab" data-tab="settings" data-i18n="tab_settings">Tùy chọn</button>
+  </nav>
+
+  <main>
+    <section id="tab-dashboard" class="panel active">
+      <div id="conflict-banner" class="card" style="display:none;border-color:#ef4444;background:#2a1215">
+        <div class="card-title" style="color:#fca5a5" data-i18n="conflict_title">⚠️ Phát hiện module trùng / xung đột!</div>
+        <div id="conflict-list" style="font-size:12px;color:#fecaca;margin-bottom:10px;line-height:1.45"></div>
+        <button id="btn-fix-conflicts" class="btn danger full-width" data-i18n="btn_fix_conflicts">🧹 Tắt & Gỡ các module trùng (Cần Reboot)</button>
+      </div>
+      <div class="card">
+        <div class="card-title" data-i18n="sec_status">Trạng thái hệ thống (Single Module)</div>
+        <div class="status-grid" id="status-grid">
+          <div class="stat"><span class="label">Zygisk</span><span id="st-zygisk" class="badge">...</span></div>
+          <div class="stat"><span class="label">TrickyStore</span><span id="st-tricky" class="badge">...</span></div>
+          <div class="stat"><span class="label">Keybox</span><span id="st-keybox" class="badge">...</span></div>
+          <div class="stat"><span class="label">PIF Patch</span><span id="st-patch" class="badge">...</span></div>
+          <div class="stat"><span class="label">PIF Model</span><span id="st-pifmodel" class="badge">...</span></div>
+          <div class="stat"><span class="label">HMA + SELinux</span><span id="st-hma" class="badge">...</span></div>
+          <div class="stat"><span class="label" data-i18n="lbl_mode">Chế độ</span><span id="st-mode" class="badge ok">Single v1.7</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" data-i18n="sec_steps">Chạy từng bước (Yuri-style)</div>
+        <div class="step-list">
+          <div class="step-row">
+            <div class="step-info">
+              <div class="step-name" data-i18n="s1_title">1. Cập nhật Keybox RKP (Tự động)</div>
+              <div class="step-desc" data-i18n="s1_desc">Xin & nạp keybox.xml mới vào Tricky Store</div>
+            </div>
+            <button class="btn secondary" data-step="keybox" data-i18n="btn_run">Chạy</button>
+          </div>
+          <div class="step-row step-row-col">
+            <div class="step-top">
+              <div class="step-info">
+                <div class="step-name" data-i18n="s1b_title">1b. Nạp Keybox thủ công (File .xml)</div>
+                <div class="step-desc" data-i18n="s1b_desc">Dùng cho máy không xin được RKP — tự backup file cũ</div>
+              </div>
+              <div class="btn-group">
+                <button id="btn-kb-scan" class="btn secondary" data-i18n="btn_scan">Quét nhanh .xml</button>
+                <button id="btn-kb-browse" class="btn secondary" data-i18n="btn_browse">Duyệt /sdcard</button>
+              </div>
+            </div>
+            <div id="kb-scan-list" class="kb-scan-list" style="display:none"></div>
+          </div>
+          <div class="step-row step-row-col">
+            <div class="step-top">
+              <div class="step-info">
+                <div class="step-name" data-i18n="s2_title">2. Cập nhật PIF (Hằng tháng)</div>
+                <div class="step-desc" data-i18n="s2_desc">Chọn máy Pixel muốn giả lập rồi bấm Chạy</div>
+              </div>
+              <button id="btn-run-pif" class="btn secondary" data-i18n="btn_run">Chạy</button>
+            </div>
+            <select id="pif-device-select" class="pif-select">
+              <option value="bluejay" selected>Pixel 6a (bluejay) — Mặc định khuyên dùng</option>
+              <option value="auto">Auto (Random Pixel Beta / Canary)</option>
+              <option value="oriole">Pixel 6 (oriole)</option>
+              <option value="raven">Pixel 6 Pro (raven)</option>
+              <option value="panther">Pixel 7 (panther)</option>
+              <option value="cheetah">Pixel 7 Pro (cheetah)</option>
+              <option value="lynx">Pixel 7a (lynx)</option>
+              <option value="felix">Pixel Fold (felix)</option>
+              <option value="tangorpro">Pixel Tablet (tangorpro)</option>
+              <option value="shiba">Pixel 8 (shiba)</option>
+              <option value="husky">Pixel 8 Pro (husky)</option>
+              <option value="akita">Pixel 8a (akita)</option>
+              <option value="tokay">Pixel 9 (tokay)</option>
+              <option value="caiman">Pixel 9 Pro (caiman)</option>
+              <option value="komodo">Pixel 9 Pro XL (komodo)</option>
+              <option value="comet">Pixel 9 Pro Fold (comet)</option>
+              <option value="tegu">Pixel 9a (tegu)</option>
+              <option value="frankel">Pixel 10 (frankel)</option>
+              <option value="blazer">Pixel 10 Pro (blazer)</option>
+              <option value="mustang">Pixel 10 Pro XL (mustang)</option>
+              <option value="rango">Pixel 10 Pro Fold (rango)</option>
+              <option value="stallion">Pixel 10a (stallion)</option>
+              <option value="cubs">Pixel 11 (cubs)</option>
+              <option value="grizzly">Pixel 11 Pro (grizzly)</option>
+              <option value="kodiak">Pixel 11 Pro XL (kodiak)</option>
+              <option value="yogi">Pixel 11 Pro Fold (yogi)</option>
+            </select>
+          </div>
+          <div class="step-row">
+            <div class="step-info">
+              <div class="step-name" data-i18n="s3_title">3. Đồng bộ App Ngân hàng</div>
+              <div class="step-desc" data-i18n="s3_desc">Cập nhật target.txt (!) & sửa SELinux HMA-OSS</div>
+            </div>
+            <button class="btn secondary" data-step="sync" data-i18n="btn_run">Chạy</button>
+          </div>
+          <div class="step-row">
+            <div class="step-info">
+              <div class="step-name" data-i18n="s4_title">4. Sửa nhãn SELinux HMA-OSS</div>
+              <div class="step-desc" data-i18n="s4_desc">Khắc phục HMA không đọc được config.json</div>
+            </div>
+            <button class="btn secondary" data-step="selinux" data-i18n="btn_run">Chạy</button>
+          </div>
+        </div>
+        <button id="btn-run-full" class="btn primary full-width" data-i18n="btn_full">⚡ Chạy toàn bộ (Full Action)</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title" data-i18n="sec_log">Nhật ký thực thi</div>
+          <button id="btn-clear-log" class="text-btn" data-i18n="btn_clear_log">Xóa log</button>
+        </div>
+        <pre id="console" class="console" data-i18n="log_ready">Sẵn sàng. Chọn một bước ở trên để chạy...</pre>
+      </div>
+    </section>
+
+    <section id="tab-apps" class="panel">
+      <div class="card">
+        <div class="subtabs">
+          <button class="subtab active" data-appmode="targets" data-i18n="sub_targets">App Ngân hàng / ID</button>
+          <button class="subtab" data-appmode="blacklist" data-i18n="sub_blacklist">App Root cần giấu</button>
+        </div>
+        <input id="app-search" type="search" class="search-input" data-i18n-placeholder="search_ph" placeholder="Tìm tên package (vd: vcb, sbi, hbl, vnid...)" />
+        <div id="app-list" class="app-list" data-i18n="loading_apps">Đang tải danh sách ứng dụng...</div>
+        <div class="sticky-actions">
+          <button id="btn-save-apps" class="btn primary full-width" data-i18n="btn_save_apps">💾 Lưu & Đồng bộ (target.txt + HMA-OSS)</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="panel">
+      <div class="card">
+        <div class="card-title" data-i18n="sec_opts">Tùy chọn khi bấm nút Action</div>
+        <label class="toggle-row">
+          <span data-i18n="opt_keybox">Tự cập nhật Keybox RKP</span>
+          <input type="checkbox" id="opt-keybox" checked />
+        </label>
+        <label class="toggle-row">
+          <span data-i18n="opt_pif">Tự cập nhật PIF (Fingerprint)</span>
+          <input type="checkbox" id="opt-pif" checked />
+        </label>
+        <label class="toggle-row">
+          <span data-i18n="opt_sync">Tự đồng bộ target.txt & SELinux</span>
+          <input type="checkbox" id="opt-sync" checked />
+        </label>
+        <label class="toggle-row">
+          <span data-i18n="opt_closedev">Tự đóng Chế độ nhà phát triển khi bấm Action</span>
+          <input type="checkbox" id="opt-closedev" checked />
+        </label>
+        <label class="toggle-row">
+          <span data-i18n="opt_vending">Spoof fingerprint cho CH Play (spoofVendingFinger)</span>
+          <input type="checkbox" id="opt-vending" checked />
+        </label>
+        <label class="toggle-row">
+          <span data-i18n="opt_boot">Tự đồng bộ app ngân hàng lúc khởi động</span>
+          <input type="checkbox" id="opt-boot" checked />
+        </label>
+        <button id="btn-save-settings" class="btn primary full-width" data-i18n="btn_save_opts">Lưu tùy chọn</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title" data-i18n="sec_tools">Công cụ nhanh</div>
+        <div class="tool-grid">
+          <button id="btn-open-hma" class="btn secondary" data-i18n="btn_open_hma">Mở App HMA-OSS</button>
+          <button id="btn-close-dev" class="btn secondary" data-i18n="btn_closedev">Đóng Developer Options</button>
+          <button id="btn-clear-vnid" class="btn secondary" data-i18n="btn_clear_vnid">Clear Data VNeID</button>
+          <button id="btn-clear-ps" class="btn secondary" data-i18n="btn_clear_ps">Clear Data Play Store</button>
+          <button id="btn-reboot" class="btn danger" data-i18n="btn_reboot">Khởi động lại máy</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" data-i18n="sec_community">Cập nhật & Hỗ trợ (Telegram)</div>
+        <div class="tool-grid">
+          <button id="btn-tg-channel" class="btn secondary">📢 Channel @iamhnk_aio</button>
+          <button id="btn-tg-chat" class="btn secondary">💬 Group @iamhnk_aio_chat</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <div id="popup-overlay" class="popup-overlay" style="display:none">
+    <div class="popup-card">
+      <div id="popup-icon" class="popup-icon">✅</div>
+      <div id="popup-title" class="popup-title">Thành công</div>
+      <div id="popup-msg" class="popup-msg"></div>
+      <button id="popup-ok" class="btn primary full-width">OK</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

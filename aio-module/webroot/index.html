@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VN Banking & VNeID Hide AIO</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>VN Banking Hide AIO</h1>
+      <p class="subtitle">v1.5.0 • WebUI điều khiển từng bước</p>
+    </div>
+    <button id="btn-refresh" class="icon-btn" title="Tải lại trạng thái">↻</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="dashboard">Điều khiển</button>
+    <button class="tab" data-tab="apps">Quản lý App</button>
+    <button class="tab" data-tab="settings">Tùy chọn</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: DASHBOARD & STEP RUNNER -->
+    <section id="tab-dashboard" class="panel active">
+      <div class="card">
+        <div class="card-title">Trạng thái hệ thống</div>
+        <div class="status-grid" id="status-grid">
+          <div class="stat"><span class="label">Zygisk</span><span id="st-zygisk" class="badge">...</span></div>
+          <div class="stat"><span class="label">Attestation</span><span id="st-tricky" class="badge">...</span></div>
+          <div class="stat"><span class="label">Keybox</span><span id="st-keybox" class="badge">...</span></div>
+          <div class="stat"><span class="label">PIF Patch</span><span id="st-patch" class="badge">...</span></div>
+          <div class="stat"><span class="label">HMA + SELinux</span><span id="st-hma" class="badge">...</span></div>
+          <div class="stat"><span class="label">SUSFS Kernel</span><span id="st-susfs" class="badge">...</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Chạy từng bước (Yuri-style)</div>
+        <div class="step-list">
+          <div class="step-row">
+            <div class="step-info">
+              <div class="step-name">1. Cập nhật Keybox RKP</div>
+              <div class="step-desc">Xin & nạp keybox.xml mới vào Tricky Store</div>
+            </div>
+            <button class="btn secondary" data-step="keybox">Chạy</button>
+          </div>
+          <div class="step-row">
+            <div class="step-info">
+              <div class="step-name">2. Cập nhật PIF (Hằng tháng)</div>
+              <div class="step-desc">Lấy Pixel fingerprint & security patch mới nhất</div>
+            </div>
+            <button class="btn secondary" data-step="pif">Chạy</button>
+          </div>
+          <div class="step-row">
+            <div class="step-info">
+              <div class="step-name">3. Đồng bộ App Ngân hàng</div>
+              <div class="step-desc">Cập nhật target.txt (!) & sửa SELinux HMA-OSS</div>
+            </div>
+            <button class="btn secondary" data-step="sync">Chạy</button>
+          </div>
+          <div class="step-row">
+            <div class="step-info">
+              <div class="step-name">4. Sửa nhãn SELinux HMA-OSS</div>
+              <div class="step-desc">Khắc phục HMA không đọc được config.json</div>
+            </div>
+            <button class="btn secondary" data-step="selinux">Chạy</button>
+          </div>
+        </div>
+        <button id="btn-run-full" class="btn primary full-width">⚡ Chạy toàn bộ (Full Action)</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">Nhật ký thực thi</div>
+          <button id="btn-clear-log" class="text-btn">Xóa log</button>
+        </div>
+        <pre id="console" class="console">Sẵn sàng. Chọn một bước ở trên để chạy...</pre>
+      </div>
+    </section>
+
+    <!-- TAB 2: APP MANAGER -->
+    <section id="tab-apps" class="panel">
+      <div class="card">
+        <div class="subtabs">
+          <button class="subtab active" data-appmode="targets">App Ngân hàng / VNeID</button>
+          <button class="subtab" data-appmode="blacklist">App Root cần giấu</button>
+        </div>
+        <input id="app-search" type="search" class="search-input" placeholder="Tìm tên package (vd: vcb, mb, vnid, momo...)" />
+        <div id="app-list" class="app-list">Đang tải danh sách ứng dụng...</div>
+        <div class="sticky-actions">
+          <button id="btn-save-apps" class="btn primary full-width">💾 Lưu & Đồng bộ (target.txt + HMA-OSS)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SETTINGS -->
+    <section id="tab-settings" class="panel">
+      <div class="card">
+        <div class="card-title">Tùy chọn khi bấm nút Action</div>
+        <label class="toggle-row">
+          <span>Tự cập nhật Keybox RKP</span>
+          <input type="checkbox" id="opt-keybox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Tự cập nhật PIF (Fingerprint)</span>
+          <input type="checkbox" id="opt-pif" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Tự đồng bộ target.txt & SELinux</span>
+          <input type="checkbox" id="opt-sync" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Tự đồng bộ app ngân hàng lúc khởi động</span>
+          <input type="checkbox" id="opt-boot" checked />
+        </label>
+        <button id="btn-save-settings" class="btn primary full-width">Lưu tùy chọn</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Công cụ nhanh</div>
+        <div class="tool-grid">
+          <button id="btn-clear-vnid" class="btn secondary">Clear Data VNeID</button>
+          <button id="btn-clear-ps" class="btn secondary">Clear Data Play Store</button>
+          <button id="btn-reboot" class="btn danger">Khởi động lại máy</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

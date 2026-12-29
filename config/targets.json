@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "description": "Danh sach package ngan hang VN, VNeID, vi dien tu va cac app root/tool can giau khoi HMA-OSS.",
+  "google_core_targets": [
+    "com.google.android.gms",
+    "com.android.vending",
+    "com.google.android.apps.walletnfcrel"
+  ],
+  "vietnam_gov_and_banking_targets": [
+    { "package": "com.vnid", "name": "VNeID" },
+    { "package": "com.vnpay.vpbankonline", "name": "VPBank NEO" },
+    { "package": "com.mservice.momotransfer", "name": "MoMo" },
+    { "package": "com.VCB", "name": "VCB Digibank" },
+    { "package": "com.vnpay.bidv", "name": "BIDV SmartBanking" },
+    { "package": "com.mbmobile", "name": "MB Bank" },
+    { "package": "vn.com.techcombank.bb.app", "name": "Techcombank Mobile" },
+    { "package": "com.vietinbank.ipay", "name": "VietinBank iPay" },
+    { "package": "mobile.acb.com.vn", "name": "ACB ONE" },
+    { "package": "com.tpb.mb.gprsandroid", "name": "TPBank Mobile" },
+    { "package": "com.vib.myvib2", "name": "MyVIB" },
+    { "package": "com.sacombank.ewallet", "name": "Sacombank Pay" },
+    { "package": "com.vnpay.Agribank3g", "name": "Agribank Plus" },
+    { "package": "vn.shb.mbanking", "name": "SHB Mobile" },
+    { "package": "com.vnpay.hdbank", "name": "HDBank" },
+    { "package": "vn.com.ocb.awe", "name": "OCB OMNI" },
+    { "package": "com.vng.zalopay", "name": "ZaloPay" },
+    { "package": "com.bplus.vtpay", "name": "Viettel Money" },
+    { "package": "xyz.be.cake", "name": "Cake by VPBank" },
+    { "package": "io.lifestyle.plus", "name": "Timo Digital Bank" }
+  ],
+  "verification_targets": [
+    "io.github.vvb2060.keyattestation",
+    "com.reveny.nativecheck",
+    "com.eltavine.duckdetector",
+    "gr.nikolasspyr.integritycheck"
+  ],
+  "hma_blacklist_apps_to_hide": [
+    "me.weishu.kernelsu",
+    "com.rifsxd.ksunext",
+    "com.sukisu.ultra",
+    "io.github.a13e300.ksuwebui",
+    "com.topjohnwu.magisk",
+    "org.frknkrc44.hma_oss",
+    "com.tsng.hidemyapplist",
+    "org.lsposed.manager",
+    "com.speedsoftware.rootexplorer",
+    "com.termux",
+    "bin.mt.plus",
+    "bin.mt.plus.canary",
+    "com.eltavine.duckdetector",
+    "com.reveny.nativecheck",
+    "gr.nikolasspyr.integritycheck",
+    "io.github.vvb2060.keyattestation",
+    "io.github.vvb2060.mahoshojo",
+    "icu.nullptr.nativetest"
+  ]
+}

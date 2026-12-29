@@ -1,0 +1,172 @@
+{
+  "schema_version": 2,
+  "verified_date": "2026-12-23",
+  "notes": "v1.3.0: Da go bo NoHello v0.0.7 khoi preset mac dinh vi gay loi Play Store statusCode 1047 tren Android 16 / HyperOS 3. Da tich hop susfs4ksu (tu dong cai khi kernel ho tro SUSFS).",
+  "presets": {
+    "zygisk-next": [
+      "zygisk_next",
+      "tricky_store_oss",
+      "play_integrity_fork",
+      "hma_oss_zygisk",
+      "susfs4ksu",
+      "rkp_auto_keybox"
+    ],
+    "rezygisk": [
+      "rezygisk",
+      "tricky_store_oss",
+      "play_integrity_fork",
+      "hma_oss_zygisk",
+      "susfs4ksu",
+      "rkp_auto_keybox"
+    ],
+    "minimal-existing": [
+      "tricky_store_oss",
+      "hma_oss_zygisk",
+      "susfs4ksu",
+      "rkp_auto_keybox"
+    ],
+    "alwaysstrong": [
+      "zygisk_next",
+      "alwaysstrong",
+      "hma_oss_zygisk",
+      "susfs4ksu",
+      "rkp_auto_keybox"
+    ]
+  },
+  "conflict_groups": {
+    "zygisk_provider": [
+      "zygisksu",
+      "rezygisk",
+      "neozygisk"
+    ],
+    "unmount_hider": [
+      "zygisk_nohello",
+      "nohello",
+      "zygisk_shamiko",
+      "shamiko",
+      "treat_wheel",
+      "zygisk-assistant",
+      "zygisk_assistant"
+    ],
+    "attestation": [
+      "tricky_store",
+      "TEESimulator",
+      "tee_simulator",
+      "ohmykeymint",
+      "omk"
+    ],
+    "integrity_fix": [
+      "playintegrityfix",
+      "playintegritynext",
+      "pif",
+      "PIF_inject",
+      "safetynet-fix",
+      "UniversalSafetyNetFix",
+      "usnf"
+    ],
+    "applist_hider": [
+      "hma_oss_zygisk",
+      "zygisk_hma",
+      "hide_my_applist"
+    ]
+  },
+  "modules": {
+    "zygisk_next": {
+      "display_name": "Zygisk Next",
+      "module_id": "zygisksu",
+      "type": "ksu_module",
+      "repo": "Dr-TSNG/ZygiskNext",
+      "asset_regex": "^Zygisk-Next-.*-release\\.zip$",
+      "verified_tag": "v1.5.3",
+      "required": true,
+      "role": "Zygisk provider cho KernelSU / Magisk (ho tro ZygoteLoader)"
+    },
+    "rezygisk": {
+      "display_name": "ReZygisk",
+      "module_id": "rezygisk",
+      "type": "ksu_module",
+      "repo": "PerformanC/ReZygisk",
+      "asset_regex": "^ReZygisk-.*-release\\.zip$",
+      "verified_tag": "v1.0.0",
+      "required": false,
+      "role": "Zygisk provider ma nguon mo viet bang C (thay the Zygisk Next)"
+    },
+    "tricky_store_oss": {
+      "display_name": "Tricky Store OSS",
+      "module_id": "tricky_store",
+      "type": "ksu_module",
+      "repo": "beakthoven/TrickyStoreOSS",
+      "asset_regex": "^Tricky-Store-OSS-.*-Release\\.zip$",
+      "verified_tag": "v3.1.0",
+      "required": true,
+      "role": "Gia lap Key Attestation / Bootloader Locked qua keybox.xml"
+    },
+    "play_integrity_fork": {
+      "display_name": "Play Integrity Fork",
+      "module_id": "playintegrityfix",
+      "type": "ksu_module",
+      "repo": "osm0sis/PlayIntegrityFork",
+      "asset_regex": "^PlayIntegrityFork-.*\\.zip$",
+      "verified_tag": "v19",
+      "required": true,
+      "role": "Vuot Play Integrity (Device / Strong Integrity ket hop Tricky Store)"
+    },
+    "hma_oss_zygisk": {
+      "display_name": "HMA-OSS Zygisk",
+      "module_id": "hma_oss_zygisk",
+      "type": "ksu_module",
+      "repo": "frknkrc44/HMA-OSS",
+      "asset_regex": "^HMA-OSS-ZYGISK-.*-release\\.zip$",
+      "verified_tag": "oss-179",
+      "required": true,
+      "role": "An danh sach app root va an Settings (DevOpts/USB Debug) qua system_server, khong can LSPosed"
+    },
+    "susfs4ksu": {
+      "display_name": "SUSFS4KSU Module",
+      "module_id": "susfs4ksu",
+      "type": "ksu_module",
+      "repo": "sidex15/susfs4ksu-module",
+      "asset_regex": "^ksu_module_susfs_.*\\.zip$",
+      "verified_tag": "v1.5.2+_R28",
+      "required": false,
+      "role": "Quan ly an mount/path/kstat o tang kernel (tu dong cai khi kernel da tich hop SUSFS, can thiet cho VNeID)"
+    },
+    "alwaysstrong": {
+      "display_name": "AlwaysStrong [Inject]",
+      "module_id": "tricky_store",
+      "type": "ksu_module",
+      "direct_url": "https://gitlab.com/api/v4/projects/87739512/packages/generic/AlwaysStrong/v1.0.6.1/AlwaysStrong-v1.0.6.1-inject.zip",
+      "update_json": "https://gitlab.com/Evokerr/AlwaysStrong/-/raw/main/update-inject.json",
+      "file_name": "AlwaysStrong-v1.0.6.1-inject.zip",
+      "verified_tag": "v1.0.6.1",
+      "required": false,
+      "role": "Thay the combo PlayIntegrityFork/IntegrityBox + TrickyStore trong 1 module (tich hop TEESimulator + PIF + Widevine L1)"
+    },
+    "rkp_auto_keybox": {
+      "display_name": "RKP Auto Keybox",
+      "module_id": "rkp_auto_keybox",
+      "type": "ksu_module",
+      "local_file": "downloads\\rkp-auto-keybox-aio-v1.0.0.zip",
+      "file_name": "rkp-auto-keybox-aio-v1.0.0.zip",
+      "verified_tag": "v1.0.0",
+      "required": false,
+      "role": "Tu dong xin va cap nhat Keybox RKP qua Duck-ToolBox vao /data/adb/tricky_store/keybox.xml"
+    }
+  },
+  "verification_apks": {
+    "key_attestation": {
+      "display_name": "Key Attestation",
+      "package": "io.github.vvb2060.keyattestation",
+      "repo": "vvb2060/KeyAttestation",
+      "asset_regex": "^KeyAttestation-.*\\.apk$",
+      "verified_tag": "v1.8.4"
+    },
+    "native_detector": {
+      "display_name": "Native Root Detector",
+      "package": "com.reveny.nativecheck",
+      "repo": "reveny/Android-Native-Root-Detector",
+      "asset_regex": "^native-root-detector-.*\\.apk$",
+      "verified_tag": "v7.7.0"
+    }
+  }
+}

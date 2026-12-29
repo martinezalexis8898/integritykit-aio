@@ -1,0 +1,17 @@
+# Local secrets & build artifacts (never commit to GitHub)
+.telegram_publish.local.json
+.github_publish.local.json
+*.session
+*.session-journal
+*keybox*.xml
+config.conf
+downloads/
+tools/
+dist/
+release-r2/
+marketing/
+*.so
+*.apk
+*.zip
+*.log
+*.bak

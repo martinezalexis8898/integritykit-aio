@@ -9,8 +9,8 @@
 
   const I18N = {
     vi: {
-      title: "VN Banking Hide AIO",
-      subtitle: "v1.7.4 Single • Tất cả trong 1 thẻ module",
+      title: "IntegrityKit AIO",
+      subtitle: "v1.7.4 Single • Bộ công cụ Integrity & Privacy (1 thẻ)",
       tab_dashboard: "Điều khiển",
       tab_apps: "Quản lý App",
       tab_settings: "Tùy chọn",
@@ -27,7 +27,7 @@
       btn_scan: "Quét nhanh .xml",
       s2_title: "2. Cập nhật PIF (Hằng tháng)",
       s2_desc: "Lấy Pixel fingerprint & security patch mới nhất",
-      s3_title: "3. Đồng bộ App Ngân hàng",
+      s3_title: "3. Đồng bộ danh sách App",
       s3_desc: "Cập nhật target.txt (!) & sửa SELinux HMA-OSS",
       s4_title: "4. Sửa nhãn SELinux HMA-OSS",
       s4_desc: "Khắc phục HMA không đọc được config.json",
@@ -36,9 +36,9 @@
       sec_log: "Nhật ký thực thi",
       btn_clear_log: "Xóa log",
       log_ready: "Sẵn sàng. Chọn một bước ở trên để chạy...",
-      sub_targets: "App Ngân hàng / ID",
-      sub_blacklist: "App Root cần giấu",
-      search_ph: "Tìm tên package (vd: vcb, sbi, hbl, vnid...)",
+      sub_targets: "App cần bảo vệ",
+      sub_blacklist: "App cần ẩn danh sách",
+      search_ph: "Tìm tên package...",
       loading_apps: "Đang tải danh sách ứng dụng...",
       btn_save_apps: "💾 Lưu & Đồng bộ (target.txt + HMA-OSS)",
       sec_opts: "Tùy chọn khi bấm nút Action",
@@ -47,10 +47,14 @@
       opt_sync: "Tự đồng bộ target.txt & SELinux",
       opt_closedev: "Tự đóng Chế độ nhà phát triển khi bấm Action",
       opt_vending: "Spoof fingerprint cho CH Play (spoofVendingFinger)",
-      opt_boot: "Tự đồng bộ app ngân hàng lúc khởi động",
+      opt_boot: "Tự đồng bộ danh sách app lúc khởi động",
       btn_save_opts: "Lưu tùy chọn",
       sec_tools: "Công cụ nhanh",
       sec_community: "Cập nhật & Hỗ trợ (Telegram)",
+      disclaimer_footer: "⚠️ Cảnh báo: Thiết bị đã mở khóa bootloader/root có rủi ro bảo mật cao hơn máy nguyên bản. Công cụ chỉ phục vụ kiểm thử môi trường Android & quyền riêng tư; người dùng tự chịu trách nhiệm khi sử dụng.",
+      disc_title: "Cảnh báo bảo mật & Miễn trừ trách nhiệm",
+      disc_body: "Thiết bị đã mở khóa bootloader hoặc cấp quyền root luôn tiềm ẩn rủi ro bảo mật cao hơn thiết bị nguyên bản. IntegrityKit AIO chỉ là công cụ nghiên cứu, quản lý môi trường Android, kiểm thử Play Integrity và bảo vệ quyền riêng tư danh sách ứng dụng; không chỉnh sửa dữ liệu hay cơ chế bảo mật của ứng dụng bên thứ ba. Người dùng tự cân nhắc và tự chịu hoàn toàn trách nhiệm khi sử dụng.",
+      disc_btn: "Tôi đã hiểu & Tiếp tục",
       btn_open_hma: "Mở App HMA-OSS",
       btn_closedev: "Đóng Developer Options",
       btn_clear_vnid: "Clear Data VNeID",
@@ -67,8 +71,8 @@
       t_kb_too_big: "File quá lớn (>512KB)!"
     },
     en: {
-      title: "Global Banking Hide AIO",
-      subtitle: "v1.7.4 Single • All-in-One Single Module",
+      title: "IntegrityKit AIO",
+      subtitle: "v1.7.4 Single • Android Integrity & Privacy Toolkit",
       tab_dashboard: "Dashboard",
       tab_apps: "App Manager",
       tab_settings: "Settings",
@@ -85,7 +89,7 @@
       btn_scan: "Quick Scan .xml",
       s2_title: "2. Update PIF (Monthly)",
       s2_desc: "Fetch latest Pixel fingerprint & security patch",
-      s3_title: "3. Sync Banking Apps",
+      s3_title: "3. Sync App Scope",
       s3_desc: "Update target.txt (!) & fix HMA-OSS presets/SELinux",
       s4_title: "4. Fix HMA-OSS SELinux Context",
       s4_desc: "Fix HMA-OSS failing to read config.json",
@@ -94,9 +98,9 @@
       sec_log: "Execution Log",
       btn_clear_log: "Clear",
       log_ready: "Ready. Choose a step above to run...",
-      sub_targets: "Banking / Gov Apps",
-      sub_blacklist: "Root Apps to Hide",
-      search_ph: "Search package (e.g. sbi, hbl, chase, vcb, vnid...)",
+      sub_targets: "Protected Apps",
+      sub_blacklist: "Isolated Packages",
+      search_ph: "Search package name...",
       loading_apps: "Loading installed apps...",
       btn_save_apps: "💾 Save & Sync (target.txt + HMA-OSS)",
       sec_opts: "Action Button Options",
@@ -105,10 +109,14 @@
       opt_sync: "Auto-sync target.txt & SELinux",
       opt_closedev: "Auto-close Developer Options & ADB on Action",
       opt_vending: "Spoof Play Store fingerprint (spoofVendingFinger)",
-      opt_boot: "Auto-sync banking apps on boot",
+      opt_boot: "Auto-sync app scope on boot",
       btn_save_opts: "Save Settings",
       sec_tools: "Quick Tools",
       sec_community: "Updates & Support (Telegram)",
+      disclaimer_footer: "⚠️ Security Notice: Unlocked/rooted devices carry higher security risks than stock devices. This toolkit is provided for Android environment testing & app privacy research only; users assume full responsibility.",
+      disc_title: "Security Warning & Disclaimer",
+      disc_body: "Devices with an unlocked bootloader or root access carry inherently higher security risks than unmodified stock devices. IntegrityKit AIO is provided solely for Android environment research, Play Integrity compatibility testing, and app-list privacy management; it does not modify third-party application data or security logic. Use at your own discretion and responsibility.",
+      disc_btn: "I Understand & Continue",
       btn_open_hma: "Open HMA-OSS App",
       btn_closedev: "Close Developer Options",
       btn_clear_vnid: "Clear Data VNeID",
@@ -770,6 +778,18 @@ done
       } finally {
         fixCfBtn.disabled = false;
       }
+    });
+  }
+
+  const discOverlay = $("disclaimer-overlay");
+  const discAccept = $("disclaimer-accept");
+  if (discOverlay && discAccept) {
+    if (localStorage.getItem("aio_disclaimer_v1") !== "1") {
+      discOverlay.style.display = "flex";
+    }
+    discAccept.addEventListener("click", () => {
+      localStorage.setItem("aio_disclaimer_v1", "1");
+      discOverlay.style.display = "none";
     });
   }
 

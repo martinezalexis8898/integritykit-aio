@@ -30,10 +30,12 @@ if ([string]::IsNullOrWhiteSpace($Owner) -or [string]::IsNullOrWhiteSpace($Repo)
 }
 
 $DistDir = Join-Path $Root "dist"
-$vnZip = Join-Path $DistDir "VN-Banking-Hide-AIO-Single-$Version.zip"
-$enZip = Join-Path $DistDir "Global-Banking-Hide-AIO-Single-$Version-EN.zip"
-if (-not (Test-Path $vnZip)) { throw "Missing $vnZip" }
-if (-not (Test-Path $enZip)) { throw "Missing $enZip" }
+$vnZip = Join-Path $DistDir "IntegrityKit-AIO-Single-$Version-VN.zip"
+$enZip = Join-Path $DistDir "IntegrityKit-AIO-Single-$Version-EN.zip"
+if (-not (Test-Path $vnZip)) { $vnZip = Join-Path $DistDir "VN-Banking-Hide-AIO-Single-$Version.zip" }
+if (-not (Test-Path $enZip)) { $enZip = Join-Path $DistDir "Global-Banking-Hide-AIO-Single-$Version-EN.zip" }
+if (-not (Test-Path $vnZip)) { throw "Missing VN ZIP for $Version in $DistDir" }
+if (-not (Test-Path $enZip)) { throw "Missing EN ZIP for $Version in $DistDir" }
 
 $enChangelog = Join-Path $Root "release-r2\aio\en\changelog.md"
 $vnChangelog = Join-Path $Root "release-r2\aio\vn\changelog.md"
@@ -55,13 +57,13 @@ $rel = $null
 try {
     $rel = Invoke-RestMethod -Uri "$apiBase/releases/tags/$Version" -Headers $headers -Method Get
     Write-Host "[=] Release tag $Version already exists (id=$($rel.id)). Updating body..."
-    $patchPayload = (@{ name = "Banking Hide AIO $Version (VN & Global EN)"; body = $body } | ConvertTo-Json -Depth 4)
+    $patchPayload = (@{ name = "IntegrityKit AIO $Version (VN & Global EN)"; body = $body } | ConvertTo-Json -Depth 4)
     $rel = Invoke-RestMethod -Uri "$apiBase/releases/$($rel.id)" -Headers $headers -Method Patch -Body ([System.Text.Encoding]::UTF8.GetBytes($patchPayload)) -ContentType "application/json; charset=utf-8"
 } catch {
     Write-Host "[+] Creating new GitHub release $Version on $Owner/$Repo..."
     $createPayload = (@{
         tag_name   = $Version
-        name       = "Banking Hide AIO $Version (VN & Global EN)"
+        name       = "IntegrityKit AIO $Version (VN & Global EN)"
         body       = $body
         draft      = $false
         prerelease = $false

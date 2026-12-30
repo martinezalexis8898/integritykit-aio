@@ -6,8 +6,8 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Version = "v1.7.8",
-    [int]$VersionCode = 178,
+    [string]$Version = "v1.7.9",
+    [int]$VersionCode = 179,
     [string]$Domain = "dl.iamhnk.com"
 )
 
@@ -27,31 +27,31 @@ function Write-LfText {
 
 $nowTs = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
 
-$vnZipFile = Join-Path $R2Dir "aio\vn\VN-Banking-Hide-AIO-Single-$Version.zip"
-$enZipFile = Join-Path $R2Dir "aio\en\Global-Banking-Hide-AIO-Single-$Version-EN.zip"
+$vnZipFile = Join-Path $R2Dir "aio\vn\IntegrityKit-AIO-Single-$Version-VN.zip"
+$enZipFile = Join-Path $R2Dir "aio\en\IntegrityKit-AIO-Single-$Version-EN.zip"
 $vnSize = if (Test-Path $vnZipFile) { (Get-Item $vnZipFile).Length } else { 0 }
 $enSize = if (Test-Path $enZipFile) { (Get-Item $enZipFile).Length } else { 0 }
 
 $repoJson = [ordered]@{
-    name        = "IamHNK Banking Hide AIO Repo"
+    name        = "IntegrityKit AIO Official Repo"
     metadata    = [ordered]@{
         version   = 1
         timestamp = $nowTs
     }
     website     = "https://t.me/iamhnk_aio"
     support     = "https://t.me/iamhnk_aio_chat"
-    description = "Official MMRL repository for VN & Global Banking Hide AIO (Single Module) — TrickyStoreOSS + PlayIntegrityFork + HMA-OSS + RKP Auto Keybox."
+    description = "Official MMRL repository for IntegrityKit AIO (Single Module) — TrickyStoreOSS + PlayIntegrityFork + HMA-OSS + RKP Auto Keybox."
 }
 Write-LfText (Join-Path $MmrlJsonDir "repo.json") ($repoJson | ConvertTo-Json -Depth 6)
 
 $modules = @(
     [ordered]@{
         id          = "vn_banking_hide_aio"
-        name        = "VN Banking & VNeID Hide AIO (Single)"
+        name        = "IntegrityKit AIO (Single)"
         version     = $Version
         versionCode = $VersionCode
         author      = "IamHNK (@iamhnk_aio)"
-        description = "All-in-One Single Module: TrickyStoreOSS + PlayIntegrityFork + HMA-OSS App (873 apps) + RKP Auto Keybox v1.1 + WebUI VI/EN."
+        description = "All-in-One Android Integrity & App Privacy Toolkit: TrickyStoreOSS + PlayIntegrityFork + HMA-OSS App + RKP Auto Keybox + WebUI VI/EN."
         track       = [ordered]@{
             type  = "ONLINE_JSON"
             added = 1766534400
@@ -63,12 +63,12 @@ $modules = @(
                 timestamp   = $nowTs
                 version     = $Version
                 versionCode = $VersionCode
-                zipUrl      = "https://$Domain/aio/vn/VN-Banking-Hide-AIO-Single-$Version.zip"
+                zipUrl      = "https://$Domain/aio/vn/IntegrityKit-AIO-Single-$Version-VN.zip"
                 changelog   = "https://$Domain/aio/vn/changelog.md"
                 size        = $vnSize
             }
         )
-        categories  = @("Security", "Root", "Banking", "Play Integrity")
+        categories  = @("Security", "Privacy", "Play Integrity", "Attestation")
         features    = [ordered]@{
             service       = $true
             post_fs_data  = $true
@@ -79,12 +79,12 @@ $modules = @(
         }
     },
     [ordered]@{
-        id          = "global_banking_hide_aio_en"
-        name        = "Global Banking Hide AIO (Single EN)"
+        id          = "integritykit_aio_en"
+        name        = "IntegrityKit AIO (Single EN)"
         version     = $Version
         versionCode = $VersionCode
         author      = "IamHNK (@iamhnk_aio)"
-        description = "All-in-One Single Module: TrickyStoreOSS + PlayIntegrityFork + HMA-OSS App (873 Global/IN/PK/VN banks) + RKP Auto Keybox v1.1 + WebUI EN/VI."
+        description = "All-in-One Android Integrity & App Privacy Toolkit: TrickyStoreOSS + PlayIntegrityFork + HMA-OSS App + RKP Auto Keybox + WebUI EN/VI."
         track       = [ordered]@{
             type    = "ONLINE_JSON"
             added   = 1766534400
@@ -96,12 +96,12 @@ $modules = @(
                 timestamp   = $nowTs
                 version     = $Version
                 versionCode = $VersionCode
-                zipUrl      = "https://$Domain/aio/en/Global-Banking-Hide-AIO-Single-$Version-EN.zip"
+                zipUrl      = "https://$Domain/aio/en/IntegrityKit-AIO-Single-$Version-EN.zip"
                 changelog   = "https://$Domain/aio/en/changelog.md"
                 size        = $enSize
             }
         )
-        categories  = @("Security", "Root", "Banking", "Play Integrity")
+        categories  = @("Security", "Privacy", "Play Integrity", "Attestation")
         features    = [ordered]@{
             service       = $true
             post_fs_data  = $true
@@ -114,7 +114,7 @@ $modules = @(
 )
 
 $modulesJson = [ordered]@{
-    name     = "IamHNK Banking Hide AIO Repo"
+    name     = "IntegrityKit AIO Official Repo"
     metadata = [ordered]@{
         version   = 1
         timestamp = $nowTs

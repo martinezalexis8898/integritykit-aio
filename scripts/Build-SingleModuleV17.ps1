@@ -5,8 +5,8 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Version = "v1.7.8",
-    [int]$VersionCode = 178,
+    [string]$Version = "v1.7.9",
+    [int]$VersionCode = 179,
     [string]$Domain = "dl.iamhnk.com"
 )
 
@@ -364,18 +364,18 @@ verboseLogs=0
     }
 }
 
-Write-Host "[2/4] Building Vietnamese Edition (VN + Global Banks)..."
-$vnZipName = "VN-Banking-Hide-AIO-Single-$Version.zip"
+Write-Host "[2/4] Building Vietnamese Edition (IntegrityKit AIO - VI default)..."
+$vnZipName = "IntegrityKit-AIO-Single-$Version-VN.zip"
 Build-Edition -Lang "vi" -OutZipName $vnZipName `
-    -ModName "VN Banking & VNeID Hide AIO (Single)" `
-    -ModDesc "All-in-One Single Module: TrickyStoreOSS + PlayIntegrityFork + HMA-OSS App (873 apps) + RKP Auto Keybox v1.1 + WebUI VI/EN." `
+    -ModName "IntegrityKit AIO (Single)" `
+    -ModDesc "All-in-One Android Integrity & App Privacy Toolkit: TrickyStoreOSS + PlayIntegrityFork + HMA-OSS App + RKP Auto Keybox + WebUI VI/EN." `
     -ChannelPath "aio/vn"
 
-Write-Host "[3/4] Building Global English Edition (EN - India/Pakistan/SEA/Global)..."
-$enZipName = "Global-Banking-Hide-AIO-Single-$Version-EN.zip"
+Write-Host "[3/4] Building Global English Edition (IntegrityKit AIO - EN default)..."
+$enZipName = "IntegrityKit-AIO-Single-$Version-EN.zip"
 Build-Edition -Lang "en" -OutZipName $enZipName `
-    -ModName "Global Banking Hide AIO (Single EN)" `
-    -ModDesc "All-in-One Single Module: TrickyStoreOSS + PlayIntegrityFork + HMA-OSS App (873 Global/IN/PK/VN banks) + RKP Auto Keybox v1.1 + WebUI EN/VI." `
+    -ModName "IntegrityKit AIO (Single EN)" `
+    -ModDesc "All-in-One Android Integrity & App Privacy Toolkit: TrickyStoreOSS + PlayIntegrityFork + HMA-OSS App + RKP Auto Keybox + WebUI EN/VI." `
     -ChannelPath "aio/en"
 
 Write-Host "[4/4] Generating Cloudflare R2 release directory ($R2Dir)..."
@@ -404,13 +404,15 @@ $enUpdateJson = ([ordered]@{
 Write-LfText (Join-Path $r2En "update.json") $enUpdateJson
 
 $vnChangelog = @"
-# VN Banking & VNeID Hide AIO — Single $Version
+# IntegrityKit AIO — Single $Version (VI)
 
 ## Thay đổi mới
-- **Tích hợp & tự động cài App HMA-OSS (`org.frknkrc44.hma_oss`)**: Tự cài ứng dụng HMA-OSS sau khi khởi động nếu máy chưa có, kèm nút **Mở App HMA-OSS** ngay trong WebUI (tab Tùy chọn) để kiểm tra trực quan 7 presets + 3 settings presets hoặc bật ẩn cho app ngân hàng mới không cần reboot.
-- **Sửa lỗi `E2BIG` khi lưu danh sách App trong WebUI**: Chia nhỏ file `config.json` (542 KB) thành từng mảnh 32 KB trước khi giải mã Base64, giúp thêm app mới trong WebUI lưu sạch 100% vào cả `target.txt` lẫn HMA-OSS `config.json`.
-- **Bổ sung sẵn `LPBank Plus` (`vn.com.lpbank.digibank`)**: Nâng tổng danh sách hỗ trợ lên **873 app ngân hàng/tài chính toàn cầu**.
-- **Giữ nguyên toàn bộ nền tảng ổn định của `v1.7.7`**: Zygisk API v2 ABI khớp `PlayIntegrityFork v19` (đạt 3/3 Play Integrity cả trong CH Play), `/system/bin/curl` cho PIF, hỗ trợ KernelSU / KSUN / Magisk / APatch.
+- **Đổi tên thương hiệu chính thức sang `IntegrityKit AIO`**: Tên gọi trung tính, chuẩn kỹ thuật Android cho cả cộng đồng Việt Nam & Quốc tế (giữ nguyên `id=vn_banking_hide_aio` và đường dẫn OTA nên 100% máy bản cũ nâng cấp mượt mà, không tạo thẻ trùng).
+- **Thêm Cảnh báo bảo mật & Miễn trừ trách nhiệm**: Hiển thị thông báo an toàn thiết bị root/bootloader mở khóa lúc cài đặt (`customize.sh`) và hộp thoại xác nhận 1 lần đầu tiên trong WebUI.
+- **Giữ nguyên toàn bộ nền tảng ổn định**: Zygisk API v2 ABI (`PlayIntegrityFork v19` đạt 3/3 Play Integrity cả trong CH Play), `/system/bin/curl` cho PIF, tự cài App HMA-OSS (`org.frknkrc44.hma_oss`), lưu `config.json` chia mảnh 32 KB chống `E2BIG`, hỗ trợ 873 app và tương thích KernelSU / KSUN / Magisk / APatch.
+
+## Cảnh báo bảo mật
+Thiết bị đã mở khóa bootloader/root có rủi ro bảo mật cao hơn thiết bị nguyên bản. IntegrityKit AIO chỉ phục vụ nghiên cứu, kiểm thử môi trường Android & quyền riêng tư danh sách ứng dụng; người dùng tự chịu trách nhiệm khi sử dụng.
 
 ## Kênh chính thức & Hỗ trợ
 - Telegram Channel: https://t.me/iamhnk_aio
@@ -419,13 +421,15 @@ $vnChangelog = @"
 Write-LfText (Join-Path $r2Vn "changelog.md") $vnChangelog
 
 $enChangelog = @"
-# Global Banking Hide AIO — Single $Version (EN)
+# IntegrityKit AIO — Single $Version (EN)
 
 ## What's New
-- **Bundled HMA-OSS Companion App (`org.frknkrc44.hma_oss`)**: Auto-installs after boot if not already present, plus a 1-tap **Open HMA-OSS App** button in WebUI Settings to visually inspect presets or live-toggle newly installed banking apps without rebooting.
-- **Fixed WebUI `E2BIG` Save Bug (`config.json`)**: Splits large `config.json` writes into 32 KB Base64 chunks with strict exit-code checks so adding new apps in WebUI reliably updates both `target.txt` and HMA-OSS `config.json`.
-- **Added `LPBank Plus` (`vn.com.lpbank.digibank`)**: Expanded pre-configured database to **873 global banking/fintech/gov apps**.
-- **Built on `v1.7.7` stability**: Zygisk API v2 ABI fix (3/3 Play Integrity in Play Store), native Android `curl` for PIF, and full KernelSU / KSUN / Magisk / APatch support.
+- **Official Rebrand to `IntegrityKit AIO`**: Clean, neutral Android Integrity & App Privacy branding (module `id` and OTA endpoints remain unchanged so existing users upgrade seamlessly with zero duplicate cards).
+- **Added Security Warning & Disclaimer**: Clear rooted/unlocked-bootloader security notice during installation (`customize.sh`) and a 1-time acknowledgement dialog on first WebUI launch.
+- **Full Stability Foundation**: Zygisk API v2 ABI (`PlayIntegrityFork v19` 3/3 Play Integrity inside Play Store), native Android `curl` for PIF, bundled HMA-OSS Companion App, chunked 32 KB `config.json` writer (fixes `E2BIG`), 873 pre-configured app scopes, and full KernelSU / KSUN / Magisk / APatch support.
+
+## Security Notice & Disclaimer
+Devices with an unlocked bootloader or root access carry higher security risks than unmodified stock devices. IntegrityKit AIO is provided solely for Android environment research, Play Integrity testing, and app-list privacy management; users assume full responsibility.
 
 ## Official Community
 - Telegram Channel: https://t.me/iamhnk_aio

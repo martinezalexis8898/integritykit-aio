@@ -83,41 +83,43 @@ $inlineKeyboard = @{
 
 function Build-ReleaseText {
     return @"
-🔥 <b>Banking Hide AIO — Single $ver (All-in-One 1-Card + OTA)</b>
+🔥 <b>IntegrityKit AIO — Single $ver (All-in-One 1-Card + OTA)</b>
 
 🇻🇳 <b>Tiếng Việt:</b>
-• Gộp trọn bộ <b>Tricky Store OSS + Play Integrity Fork + HMA-OSS + RKP Auto Keybox</b> vào 1 thẻ duy nhất (chỉ 2 thẻ cùng <code>Zygisk Next</code>).
-• Tự xin Keybox RKP trực tiếp từ Google trên máy đủ điều kiện + Nạp thủ công <code>.xml</code> (Quét nhanh / Duyệt <code>/sdcard</code>).
-• Khóa mặc định <b>Pixel 6a (bluejay)</b> + chọn 25 dòng <b>Pixel 6 → 11 Pro Fold</b>, bật sẵn <code>spoofVendingFinger=1</code> (3/3 Play Integrity trên API Checker &amp; CH Play).
-• Cấu hình sẵn <b>872 app ngân hàng VN &amp; Quốc tế</b> + <b>472 app ẩn root</b>, WebUI song ngữ VI/EN có popup thông báo, tự đóng Developer Options/ADB &amp; hỗ trợ OTA.
+• Bộ công cụ All-in-One <b>TrickyStoreOSS + PlayIntegrityFork v19 + HMA-OSS (Zygisk + App) + RKP Auto Keybox</b> gộp vào 1 thẻ duy nhất (chỉ 2 thẻ cùng <code>Zygisk Next</code>).
+• Đạt <b>3/3 Play Integrity</b> cả trong CH Play (<code>Pixel 6a bluejay</code> + <code>spoofVendingFinger=1</code> + chọn 26 dòng Pixel + dùng <code>/system/bin/curl</code> gốc Android).
+• Tự xin Keybox RKP từ Google trên máy đủ điều kiện + Nạp thủ công <code>.xml</code> (Quét nhanh / Duyệt <code>/sdcard</code>).
+• Hỗ trợ <b>873 app</b>, tự cài app HMA-OSS, WebUI song ngữ VI/EN, tự đóng Developer Options &amp; hỗ trợ <b>OTA / MMRL</b>.
 
 🌍 <b>English (Global):</b>
-• 1-card Single Module (only 2 cards total with <code>Zygisk Next</code>), 3/3 Play Integrity, auto RKP Keybox from Google + manual <code>.xml</code> importer, 872 pre-configured global/IN/PK/VN banking apps, bilingual EN/VI WebUI &amp; in-app OTA updates.
+• 1-card Android Integrity &amp; App Privacy Toolkit (<code>Zygisk Next</code> + <code>IntegrityKit AIO</code>) for KernelSU / KSUN / Magisk / APatch: 3/3 Play Integrity inside Play Store, auto RKP Keybox + manual <code>.xml</code> import, bundled HMA-OSS App, bilingual EN/VI WebUI, OTA &amp; MMRL repo (<code>https://dl.iamhnk.com/mmrl/</code>).
+
+⚠️ <b>Disclaimer / Cảnh báo:</b> Thiết bị mở khóa bootloader/root có rủi ro bảo mật cao hơn máy nguyên bản. Công cụ chỉ phục vụ nghiên cứu &amp; tương thích môi trường Android; người dùng tự chịu trách nhiệm khi sử dụng.
 
 🔐 <b>SHA-256:</b>
 • VN: <code>$vnSha</code>
 • EN: <code>$enSha</code>
 
-#release #$($ver -replace '\.','') #kernelsu #magisk #banking
+#release #$($ver -replace '\.','') #integritykit #kernelsu #magisk #apatch
 "@
 }
 
 function Build-PinnedText {
     return @"
-📌 <b>BANKING HIDE AIO — OFFICIAL (@iamhnk_aio)</b>
+📌 <b>INTEGRITYKIT AIO — OFFICIAL (@iamhnk_aio)</b>
 
-All-in-One Single Module (1 card + <code>Zygisk Next</code>) for <b>Magisk / KernelSU / KernelSU-Next</b>.
-Hỗ trợ <b>VNeID + 872 app ngân hàng VN &amp; Quốc tế</b>, vượt <b>3/3 Play Integrity</b>, tự xin RKP Keybox từ Google + nạp thủ công <code>.xml</code>, WebUI song ngữ VI/EN &amp; cập nhật OTA.
+All-in-One Android Integrity &amp; App Privacy Single Module (1 card + <code>Zygisk Next</code>) for <b>KernelSU / KSUN / Magisk / APatch</b>.
+Tích hợp <b>TrickyStoreOSS + PlayIntegrityFork + HMA-OSS App + RKP Auto Keybox</b>, đạt <b>3/3 Play Integrity</b>, hỗ trợ 873 app, WebUI song ngữ VI/EN, <b>OTA</b> &amp; kho <b>MMRL</b> (<code>https://dl.iamhnk.com/mmrl/</code>).
 
 📦 <b>Latest Version / Bản mới nhất:</b> <code>$ver</code>
 
 📲 <b>Quick Setup / Hướng dẫn nhanh:</b>
-1. Flash ZIP in KernelSU / Magisk → Reboot once.
-2. Enable <code>Unmount modules by default</code> in KernelSU Settings.
-3. Tap <b>Action (▶)</b> on the module card for 1-tap full setup.
-4. Clear Data once for any banking app / Play Store with cached verdict.
+1. Flash ZIP in KernelSU / KSUN / Magisk / APatch → Reboot once.
+2. Tap <b>Action (▶)</b> on the module card (or open WebUI → Run All).
+3. APatch users: enable <code>Exclude modifications</code> for target apps and keep it OFF for GMS / Play Store.
+4. Clear Data Play Store once if an old cached verdict is shown.
 
-⚠️ <b>Khi báo lỗi vui lòng gửi kèm:</b> Dòng máy + Android + trình root + ảnh WebUI + ảnh mã lỗi.
+⚠️ <b>Cảnh báo bảo mật:</b> Thiết bị mở khóa bootloader/root tiềm ẩn rủi ro bảo mật cao hơn máy nguyên bản; công cụ chỉ phục vụ kiểm thử môi trường Android &amp; quyền riêng tư, người dùng tự chịu trách nhiệm khi sử dụng.
 "@
 }
 

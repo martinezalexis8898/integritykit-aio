@@ -115,7 +115,7 @@ case "$STEP" in
     closedev)   run_step_closedev ;;
     full|*)
         echo "================================================"
-        echo "  VN Banking & VNeID Hide AIO (Single v1.6.0)"
+        echo "  IntegrityKit AIO (Single v1.6.0)"
         echo "================================================"
         [ "$RUN_KEYBOX" = "1" ] && run_step_keybox || echo "[SKIP] Keybox (da tat trong WebUI)"
         [ "$RUN_PIF" = "1" ] && run_step_pif || echo "[SKIP] PIF (da tat trong WebUI)"

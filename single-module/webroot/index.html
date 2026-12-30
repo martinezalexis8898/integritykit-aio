@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Banking Hide AIO (Single)</title>
+  <title>IntegrityKit AIO (Single)</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-default-lang="vi">
   <header class="topbar">
     <div>
-      <h1 data-i18n="title">VN Banking Hide AIO</h1>
-      <p class="subtitle" data-i18n="subtitle">v1.7.0 Single • Tất cả trong 1 thẻ module</p>
+      <h1 data-i18n="title">IntegrityKit AIO</h1>
+      <p class="subtitle" data-i18n="subtitle">v1.7.0 Single • Android Integrity &amp; Privacy Toolkit</p>
     </div>
     <div style="display:flex;gap:8px;align-items:center">
       <button id="btn-lang" class="icon-btn" style="width:auto;padding:0 10px;font-size:12px;font-weight:700" title="Language">EN</button>
@@ -187,11 +187,12 @@
       </div>
 
       <div class="card">
-        <div class="card-title" data-i18n="sec_community">Cập nhật & Hỗ trợ (Telegram)</div>
+        <div class="card-title" data-i18n="sec_community">Cập nhật &amp; Hỗ trợ (Telegram)</div>
         <div class="tool-grid">
           <button id="btn-tg-channel" class="btn secondary">📢 Channel @iamhnk_aio</button>
           <button id="btn-tg-chat" class="btn secondary">💬 Group @iamhnk_aio_chat</button>
         </div>
+        <p style="font-size:11px;color:#94a3b8;margin-top:10px;line-height:1.45" data-i18n="disclaimer_footer">⚠️ Cảnh báo: Thiết bị đã mở khóa bootloader/root có rủi ro bảo mật cao hơn máy nguyên bản. Công cụ chỉ phục vụ kiểm thử môi trường Android &amp; quyền riêng tư; người dùng tự chịu trách nhiệm khi sử dụng.</p>
       </div>
     </section>
   </main>
@@ -203,6 +204,14 @@
       <div id="popup-title" class="popup-title">Thành công</div>
       <div id="popup-msg" class="popup-msg"></div>
       <button id="popup-ok" class="btn primary full-width">OK</button>
+    </div>
+  </div>
+  <div id="disclaimer-overlay" class="popup-overlay" style="display:none">
+    <div class="popup-card">
+      <div class="popup-icon">⚠️</div>
+      <div class="popup-title" data-i18n="disc_title">Cảnh báo bảo mật &amp; Miễn trừ trách nhiệm</div>
+      <div class="popup-msg" style="text-align:left;line-height:1.5" data-i18n="disc_body">Thiết bị đã mở khóa bootloader hoặc cấp quyền root luôn tiềm ẩn rủi ro bảo mật cao hơn thiết bị nguyên bản. IntegrityKit AIO chỉ là công cụ nghiên cứu, quản lý môi trường Android, kiểm thử Play Integrity và bảo vệ quyền riêng tư danh sách ứng dụng; không chỉnh sửa dữ liệu hay cơ chế bảo mật của ứng dụng bên thứ ba. Người dùng tự cân nhắc và tự chịu hoàn toàn trách nhiệm khi sử dụng.</div>
+      <button id="disclaimer-accept" class="btn primary full-width" data-i18n="disc_btn">Tôi đã hiểu &amp; Tiếp tục</button>
     </div>
   </div>
   <script src="app.js"></script>

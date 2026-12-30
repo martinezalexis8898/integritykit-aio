@@ -11,9 +11,14 @@ TS_CONFIG="/data/adb/tricky_store"
 SETTINGS_FILE="/data/adb/vn_aio_settings.conf"
 
 ui_print "================================================"
-ui_print "  VN Banking & VNeID Hide AIO - SINGLE v1.6.0"
-ui_print "  Chi con 2 the: Zygisk Next + VN Banking AIO"
+ui_print "  IntegrityKit AIO - SINGLE v1.6.0"
+ui_print "  All-in-One Android Integrity & Privacy Toolkit"
 ui_print "================================================"
+ui_print "[!] CANH BAO BAO MAT / SECURITY NOTICE:"
+ui_print "    Thiet bi mo khoa bootloader/root tiem an rui ro"
+ui_print "    bao mat. Chi dung cho nghien cuu/tuong thich;"
+ui_print "    nguoi dung tu chiu trach nhiem khi su dung."
+ui_print "------------------------------------------------"
 
 # 1. Tu dong cai Zygisk Next neu may chua co Zygisk
 if [ -d /data/adb/modules/zygisksu ] || [ -d /data/adb/modules/rezygisk ]; then

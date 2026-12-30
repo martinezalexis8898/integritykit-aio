@@ -77,5 +77,5 @@ KB_ST="NO"
 [ -s /data/adb/tricky_store/keybox.xml ] && KB_ST="OK"
 SP=$(sed -n 's/^all=//p' /data/adb/tricky_store/security_patch.txt 2>/dev/null | head -n 1 | tr -d '\r\n')
 [ -z "$SP" ] && SP="N/A"
-DESC="[Single v1.6.0 | Keybox: $KB_ST | Patch: $SP] TrickyStoreOSS + PIF + HMA-OSS + RKP Keybox tich hop trong 1 the duy nhat."
+DESC="[IntegrityKit AIO v1.6.0 | Keybox: $KB_ST | Patch: $SP] TrickyStoreOSS + PIF + HMA-OSS + RKP Auto Keybox (Single Module)."
 sed -i "s|^description=.*|description=$DESC|" "$MODDIR/module.prop" 2>/dev/null || true

@@ -10,8 +10,11 @@ tools/
 dist/
 release-r2/
 marketing/
+cloudflare-worker/
 *.so
 *.apk
 *.zip
 *.log
 *.bak
+*.mp4
+*.mov

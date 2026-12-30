@@ -1,0 +1,8 @@
+id=vn_banking_hide_aio
+name=VN Banking & VNeID Hide AIO (Single)
+version=v1.7.1
+versionCode=171
+author=IamHNK (@iamhnk_aio)
+description=All-in-One Single Module: TrickyStoreOSS + PlayIntegrityFork + HMA-OSS + RKP Auto Keybox + WebUI (chi 2 the cung Zygisk Next).
+entrypoint=org.frknkrc44.hma_oss.zygote.ZygoteEntry
+attachNativeLibs=false

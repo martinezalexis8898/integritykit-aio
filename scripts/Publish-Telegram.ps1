@@ -75,8 +75,8 @@ $inlineKeyboard = @{
             @{ text = "🌍 Download EN ($ver)"; url = $enMeta.zipUrl }
         ),
         @(
-            @{ text = "📢 Channel @iamhnk_aio"; url = "https://t.me/iamhnk_aio" },
-            @{ text = "💬 Group @iamhnk_aio_chat"; url = $chatGroupUrl }
+            @{ text = "🐙 GitHub Official"; url = "https://github.com/martinezalexis8898/integritykit-aio" },
+            @{ text = "💬 Nhóm Hỗ Trợ / Support"; url = $chatGroupUrl }
         )
     )
 }
@@ -107,19 +107,48 @@ function Build-ReleaseText {
 function Build-PinnedText {
     return @"
 📌 <b>INTEGRITYKIT AIO — OFFICIAL (@iamhnk_aio)</b>
+<i>All-in-One Android Integrity, Key Attestation &amp; App Privacy Single Module</i>
 
-All-in-One Android Integrity &amp; App Privacy Single Module (1 card + <code>Zygisk Next</code>) for <b>KernelSU / KSUN / Magisk / APatch</b>.
-Tích hợp <b>TrickyStoreOSS + PlayIntegrityFork + HMA-OSS App + RKP Auto Keybox</b>, đạt <b>3/3 Play Integrity</b>, hỗ trợ 873 app, WebUI song ngữ VI/EN, <b>OTA</b> &amp; kho <b>MMRL</b> (<code>https://dl.iamhnk.com/mmrl/</code>).
+📦 <b>Phiên bản mới nhất / Latest:</b> <code>$ver</code>
+🔗 <b>GitHub:</b> <a href="https://github.com/martinezalexis8898/integritykit-aio">martinezalexis8898/integritykit-aio</a>
+📦 <b>Kho MMRL:</b> <code>https://dl.iamhnk.com/mmrl/</code>
 
-📦 <b>Latest Version / Bản mới nhất:</b> <code>$ver</code>
+━━━━━━━━━━━━━━━━━━━━
+🇻🇳 <b>GIỚI THIỆU &amp; HƯỚNG DẪN (TIẾNG VIỆT)</b>
 
-📲 <b>Quick Setup / Hướng dẫn nhanh:</b>
-1. Flash ZIP in KernelSU / KSUN / Magisk / APatch → Reboot once.
-2. Tap <b>Action (▶)</b> on the module card (or open WebUI → Run All).
-3. APatch users: enable <code>Exclude modifications</code> for target apps and keep it OFF for GMS / Play Store.
-4. Clear Data Play Store once if an old cached verdict is shown.
+🎯 <b>Tác dụng chính:</b> Hỗ trợ khắc phục lỗi không truy cập / không sử dụng được các ứng dụng <b>NH, Ví điện tử, VNID</b> và các ứng dụng kiểm tra bảo mật cao trên thiết bị Android đã mở khóa Bootloader / Root.
 
-⚠️ <b>Cảnh báo bảo mật:</b> Thiết bị mở khóa bootloader/root tiềm ẩn rủi ro bảo mật cao hơn máy nguyên bản; công cụ chỉ phục vụ kiểm thử môi trường Android &amp; quyền riêng tư, người dùng tự chịu trách nhiệm khi sử dụng.
+✨ <b>Tính năng nổi bật (Chỉ 1 thẻ duy nhất + Zygisk Next):</b>
+• Gộp trọn bộ <b>TrickyStoreOSS v3.1 + PlayIntegrityFork v19 + HMA-OSS (Zygisk + App) + RKP Auto Keybox v1.1</b> — không xung đột, không cảnh báo <code>fd-leaking</code>.
+• Đạt <b>3/3 Play Integrity (BASIC / DEVICE / STRONG)</b> cả trong CH Play (mặc định <code>Pixel 6a bluejay</code> + chọn 26 dòng Pixel trong WebUI + dùng <code>curl</code> gốc Android).
+• Tự động xin <b>RKP Keybox</b> từ Google cho máy đủ điều kiện (Android 13+ / KeyMint 2.0+) + có sẵn mục <b>Nạp Keybox .xml thủ công</b> (Quét nhanh / Duyệt <code>/sdcard</code>).
+• Tích hợp sẵn <b>App HMA-OSS</b> (tự cài sau khi boot), cấu hình sẵn <b>873 app</b>, WebUI song ngữ VI/EN, tự đóng Developer Options &amp; hỗ trợ <b>cập nhật OTA trực tiếp</b>.
+
+📲 <b>Hướng dẫn cài đặt nhanh (KernelSU / KSUN / Magisk / APatch):</b>
+1. Tải bản <b>VN</b> bên dưới và flash trong trình quản lý root → <b>Khởi động lại máy 1 lần</b>. <i>(Chưa có Zygisk module tự cài Zygisk Next; module trùng tự được dọn).</i>
+2. Bấm nút <b>Action (▶)</b> trên thẻ <b>IntegrityKit AIO</b> (hoặc mở <b>WebUI</b> → bấm <b>Chạy toàn bộ</b>).
+3. <b>Lưu ý riêng cho APatch:</b> Vào <i>APatch → Superuser</i>, <b>BẬT</b> <code>Exclude modifications</code> cho các app cần bảo vệ và <b>TẮT</b> cho <i>Google Play Services / Play Store</i>.
+4. <b>Lưu ý riêng cho Magisk:</b> Tắt Zygisk mặc định của Magisk để dùng <code>Zygisk Next</code> đi kèm; cài thêm <i>KsuWebUI</i> để mở WebUI.
+5. Nếu CH Play còn lưu kết quả cũ → vào <b>WebUI → Tùy chọn → Clear Data Play Store</b> rồi kiểm tra lại.
+
+━━━━━━━━━━━━━━━━━━━━
+🌍 <b>OVERVIEW &amp; QUICK GUIDE (ENGLISH)</b>
+
+🎯 <b>Main Purpose:</b> Resolves compatibility issues blocking <b>Finance, E-Wallet, Gov ID (VNID), Google Wallet</b>, and strict Play Integrity / Key Attestation apps on unlocked / rooted Android devices.
+
+✨ <b>Highlights (1 Module Card + Zygisk Next):</b>
+• Combines <b>TrickyStoreOSS + PlayIntegrityFork v19 + HMA-OSS (Zygisk + App) + RKP Auto Keybox</b> via a clean Zygisk API v2 multiplexer.
+• Passes <b>3/3 Play Integrity (BASIC / DEVICE / STRONG)</b> including inside Play Store, with 26 Pixel models selector, native Android <code>curl</code>, 873 pre-configured app profiles, bilingual EN/VI WebUI, and OTA/MMRL updates.
+
+📲 <b>Quick Setup:</b>
+1. Flash the <b>EN</b> ZIP in KernelSU / KSUN / Magisk / APatch → <b>Reboot once</b>.
+2. Tap <b>Action (▶)</b> on the module card (or open <b>WebUI → Run All</b>).
+3. <b>APatch:</b> Enable <code>Exclude modifications</code> for target apps; keep it OFF for GMS &amp; Play Store.
+4. Clear Play Store data once in WebUI Settings if an old cached verdict appears.
+
+━━━━━━━━━━━━━━━━━━━━
+⚠️ <b>Cảnh báo bảo mật / Security Disclaimer:</b>
+Thiết bị mở khóa bootloader/root tiềm ẩn rủi ro bảo mật cao hơn máy nguyên bản. IntegrityKit AIO chỉ phục vụ nghiên cứu, kiểm thử môi trường Android &amp; quyền riêng tư; người dùng tự chịu trách nhiệm khi sử dụng.
 "@
 }
 

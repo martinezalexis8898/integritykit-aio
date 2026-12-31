@@ -14,6 +14,14 @@
 
 ---
 
+## Screenshots (Real Rooted Android 16 Device)
+
+| 2 Clean Cards | WebUI (7/7 Green) | Play Store 3/3 STRONG | Root Checker (Android 16) |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/01_kernelsu_2cards.png" width="190" alt="2 Module Cards" /> | <img src="docs/images/02_webui_dashboard.png" width="190" alt="WebUI Dashboard" /> | <img src="docs/images/03_play_integrity_3of3_strong.png" width="190" alt="Play Integrity 3/3 Strong" /> | <img src="docs/images/05_root_checker_a16.png" width="190" alt="Root Checker Android 16" /> |
+
+---
+
 ## Features
 
 - **True Single-Module Architecture (Only 2 Cards)**: Combines **TrickyStoreOSS v3.1.0** + **PlayIntegrityFork v19** + **HMA-OSS (Zygisk + Companion App)** + **RKP Auto Keybox v1.1** into one clean module via a lightweight freestanding C **Zygisk API v2** multiplexer (`src/zygisk_mux.c`), with zero `fd-leaking` warnings on Zygisk Next 1.5.3.

@@ -14,6 +14,14 @@
 
 ---
 
+## Ảnh thực tế trên thiết bị thật (Root Android 16)
+
+| Chỉ 2 thẻ gọn gàng | WebUI xanh 7/7 | CH Play 3/3 STRONG | Root Checker (Android 16) |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/01_kernelsu_2cards.png" width="190" alt="2 thẻ module" /> | <img src="docs/images/02_webui_dashboard.png" width="190" alt="WebUI 7/7 xanh" /> | <img src="docs/images/03_play_integrity_3of3_strong.png" width="190" alt="CH Play 3/3 Strong" /> | <img src="docs/images/05_root_checker_a16.png" width="190" alt="Root Checker Android 16" /> |
+
+---
+
 ## Tính năng nổi bật
 
 - **Gộp 1 thẻ duy nhất — không xung đột module**: Tích hợp sẵn **TrickyStoreOSS v3.1.0 + PlayIntegrityFork v19 + HMA-OSS (Zygisk + App) + RKP Auto Keybox v1.1** qua bộ ghép C thuần **Zygisk API v2** (`src/zygisk_mux.c`), sạch không cảnh báo `fd-leaking` trên Zygisk Next 1.5.3.

@@ -40,8 +40,8 @@ if (-not (Test-Path $enZip)) { throw "Missing EN ZIP for $Version in $DistDir" }
 $enChangelog = Join-Path $Root "release-r2\aio\en\changelog.md"
 $vnChangelog = Join-Path $Root "release-r2\aio\vn\changelog.md"
 $body = ""
-if (Test-Path $enChangelog) { $body += (Get-Content $enChangelog -Raw).Trim() + "`n`n---`n`n" }
-if (Test-Path $vnChangelog) { $body += (Get-Content $vnChangelog -Raw).Trim() }
+if (Test-Path $enChangelog) { $body += ([System.IO.File]::ReadAllText($enChangelog, [System.Text.Encoding]::UTF8)).Trim() + "`n`n---`n`n" }
+if (Test-Path $vnChangelog) { $body += ([System.IO.File]::ReadAllText($vnChangelog, [System.Text.Encoding]::UTF8)).Trim() }
 
 $headers = @{
     Authorization = "Bearer $Token"
